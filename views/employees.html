@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>👥 Employee Management System</h1>
+            </div>
+            <div class="navbar-menu">
+                <span id="userInfo" class="user-info"></span>
+                <button onclick="logout()" class="logout-btn">🚪 Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Add Employee Section - Admin Only -->
+            <div class="card admin-card" id="addEmployeeSection" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="margin: 0;">➕ Add New Employee</h2>
+                    <button type="button" class="btn-close" onclick="toggleAddForm()">✕</button>
+                </div>
+                <div id="addMessage" class="message"></div>
+                <form id="addForm">
+                    <div class="form-group">
+                        <label for="ename">Employee Name</label>
+                        <input type="text" id="ename" name="ename" required placeholder="Enter employee name">
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">Salary</label>
+                        <input type="number" id="salary" name="salary" step="0.01" required placeholder="Enter salary">
+                    </div>
+                    <div class="form-group">
+                        <label for="designation">Designation</label>
+                        <input type="text" id="designation" name="designation" required placeholder="Enter designation">
+                    </div>
+                    <button type="submit" class="btn-primary">Add Employee</button>
+                </form>
+            </div>
+
+            <!-- Update Employee Section - Admin Only -->
+            <div class="card admin-card" id="updateEmployeeSection" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="margin: 0;">✏️ Update Employee</h2>
+                    <button type="button" class="btn-close" onclick="cancelEdit()">✕</button>
+                </div>
+                <div id="updateMessage" class="message"></div>
+                <form id="updateForm">
+                    <input type="hidden" id="updateEmpno" name="empno">
+                    <div class="form-group">
+                        <label for="updateEname">Employee Name</label>
+                        <input type="text" id="updateEname" name="ename" required placeholder="Enter employee name">
+                    </div>
+                    <div class="form-group">
+                        <label for="updateSalary">Salary</label>
+                        <input type="number" id="updateSalary" name="salary" step="0.01" required placeholder="Enter salary">
+                    </div>
+                    <div class="form-group">
+                        <label for="updateDesignation">Designation</label>
+                        <input type="text" id="updateDesignation" name="designation" required placeholder="Enter designation">
+                    </div>
+                    <button type="submit" class="btn-primary">Update Employee</button>
+                </form>
+            </div>
+
+            <!-- Employees Table -->
+            <div class="table-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="margin: 0;">📋 Employee Directory</h2>
+                    <button id="addEmployeeBtn" class="btn-add" onclick="toggleAddForm()" style="display: none; width: auto; padding: 10px 20px;">➕ Add Employee</button>
+                </div>
+                <div id="loadingMessage" class="loading">Loading employees...</div>
+                <div id="tableMessage" class="message"></div>
+                <div class="table-wrapper">
+                    <table id="employeesTable" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Designation</th>
+                                <th id="salaryHeader" style="display: none;">Salary</th>
+                                <th id="actionsHeader" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noData" class="no-data">No employees found</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
